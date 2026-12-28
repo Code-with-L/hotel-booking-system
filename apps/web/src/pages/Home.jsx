@@ -83,14 +83,14 @@ export default function Home() {
           <div className="section-head section-head--row">
             <div>
               <p className="eyebrow eyebrow--olive">The rooms</p>
-              <h2 id="rooms-title" className="h-lg">Twenty-eight rooms.<br />Three expressions.</h2>
+              <h2 id="rooms-title" className="h-lg">Twenty-eight rooms.<br />Five expressions.</h2>
             </div>
             <ArrowLink to="/rooms">View all rooms &amp; rates</ArrowLink>
           </div>
           <ul className="home-room-cards">
             {ROOMS.map((room) => (
               <li key={room.slug} className="home-room-card">
-                <Link to={`/rooms/${room.slug}`} className="home-room-card__link" aria-label={`${room.name} — from KSh ${(room.fromPrice / 100).toLocaleString("en-KE")} per night`}>
+                <Link to={`/rooms/${room.slug}`} className="home-room-card__link" aria-label={`${room.name} - from ${formatKsh(room.fromPrice)} per night`}>
                   <Media photo={room.hero} ratio="4 / 3" zoom sizes="(min-width: 1025px) 33vw, 100vw" />
                   <div className="home-room-card__body">
                     <h3 className="home-room-card__name">{room.name}</h3>
