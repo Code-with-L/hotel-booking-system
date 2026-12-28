@@ -62,7 +62,7 @@ export default function Home() {
               </div>
             </div>
 
-            <a href="#rooms" className="hero__scroll" data-hero-scroll aria-label="Scroll to the rooms">
+            <a href="#rooms" className="hero__scroll" data-hero-scroll aria-label="Rooms · Dining · Experiences — scroll to the rooms">
               <span className="meta">Rooms · Dining · Experiences</span>
               <span className="hero__scroll-line" aria-hidden="true" />
             </a>
@@ -90,7 +90,7 @@ export default function Home() {
           <ul className="home-room-cards">
             {ROOMS.map((room) => (
               <li key={room.slug} className="home-room-card">
-                <Link to={`/rooms/${room.slug}`} className="home-room-card__link" aria-label={`${room.name} - from ${formatKsh(room.fromPrice)} per night`}>
+                <Link to={`/rooms/${room.slug}`} className="home-room-card__link">
                   <Media photo={room.hero} ratio="4 / 3" zoom sizes="(min-width: 1025px) 33vw, 100vw" />
                   <div className="home-room-card__body">
                     <h3 className="home-room-card__name">{room.name}</h3>
