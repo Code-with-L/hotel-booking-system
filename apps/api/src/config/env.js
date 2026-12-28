@@ -60,7 +60,7 @@ export const env = {
   emailSmtpSecure: bool('EMAIL_SMTP_SECURE', false),
   emailSmtpUser: process.env.EMAIL_SMTP_USER || '',
   emailSmtpPass: process.env.EMAIL_SMTP_PASS || '',
-  emailFrom: process.env.EMAIL_FROM || 'The Stillhouse <reservations@stillhouse.example>',
+  emailFrom: process.env.EMAIL_FROM || '',
   adminNotificationEmail: process.env.ADMIN_NOTIFICATION_EMAIL || '',
   frontendBaseUrl: process.env.FRONTEND_BASE_URL || 'http://localhost:5173',
 

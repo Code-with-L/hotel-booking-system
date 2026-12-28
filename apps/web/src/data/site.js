@@ -1,4 +1,4 @@
-/** Global site content: navigation, contact placeholders, legal copy. */
+/** Global site content: navigation, contact details, legal copy. */
 
 export const NAV_LINKS = [
   { label: "Stay", to: "/rooms" },

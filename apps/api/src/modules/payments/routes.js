@@ -298,7 +298,7 @@ adminPaymentsRouter.post('/admin/reservations/:reference/settle', requireRole('r
       await prisma.emailOutbox.create({
         data: {
           template: 'adminAllocationNeeded',
-          to: env.adminNotificationEmail || 'front-desk@thestillhouse.example',
+          to: env.adminNotificationEmail || '',
           subject: `ACTION REQUIRED: allocate room for ${req.params.reference}`,
           relatedType: 'reservation',
           relatedId: String(req.params.reference),

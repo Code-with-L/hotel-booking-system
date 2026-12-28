@@ -34,7 +34,7 @@ export default function BookingSummary({ search, selection, pricing, showPricing
             <div className="kv__total"><dt>Total</dt><dd>{formatKsh(pricing.total)}</dd></div>
           </dl>
         )}
-        <p className="demo-line">Rates and availability are computed live by the hotel's reservation system.</p>
+        <p className="summary-note">Rates and availability are computed live by the hotel's reservation system.</p>
       </div>
     </aside>
   );

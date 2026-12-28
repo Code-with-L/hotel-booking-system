@@ -1,5 +1,5 @@
-// Seed: The Stillhouse dev fixtures. Idempotent (upserts). Not for production use as-is;
-// only creates demonstration/staff development data. Run: npm run db:seed
+// Seed: The Stillhouse hotel catalogue and local development fixtures. Idempotent (upserts).
+// In production only the catalogue and rate cards are seeded; staff users come from SEED_* env vars.
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -34,14 +34,14 @@ async function main() {
     create: {
       id: 1,
       name: 'The Stillhouse',
-      legalName: 'The Stillhouse (concept property)',
+      legalName: 'The Stillhouse',
       address: 'Great Rift Valley escarpment, Naivasha',
       location: 'Naivasha, Kenya',
-      phone: '+254 000 000 000',
-      email: 'reservations@stillhouse.example',
-      website: 'stillhouse.example',
+      phone: '+254 708 097 490',
+      email: '',
+      website: 'https://hotel-booking-system-jet-gamma.vercel.app/',
       coordinates: { lat: -0.7174, lng: 36.4319 },
-      policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome in the Valley Suite and Signature Retreat by arrangement.' },
+      policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome. Up to two children per room; please check the bed configuration of each room type.' },
     },
     update: {},
   });
@@ -117,9 +117,9 @@ async function main() {
 
   // Settings KV (matches admin Settings page shape)
   const settings = {
-    hotel: { name: 'The Stillhouse', legalName: 'The Stillhouse (concept property)', location: 'Naivasha, Kenya', rooms: 28, timezone: 'Africa/Nairobi' },
-    contact: { email: 'reservations@stillhouse.example', phone: '+254 000 000 000', website: 'stillhouse.example' },
-    policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome in the Valley Suite and Signature Retreat by arrangement.' },
+    hotel: { name: 'The Stillhouse', legalName: 'The Stillhouse', location: 'Naivasha, Kenya', rooms: 28, timezone: 'Africa/Nairobi' },
+    contact: { email: '', phone: '+254 708 097 490', website: 'https://hotel-booking-system-jet-gamma.vercel.app/' },
+    policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome. Up to two children per room; please check the bed configuration of each room type.' },
     booking: { minNights: 1, maxNights: 14, maxRoomsPerBooking: 4, advancePurchaseDays: 21, acceptEnquiriesOnly: false },
   };
   await prisma.setting.upsert({ where: { key: 'admin.settings' }, create: { key: 'admin.settings', value: settings }, update: { value: settings } });

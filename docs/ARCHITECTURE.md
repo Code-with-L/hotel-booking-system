@@ -30,7 +30,7 @@ Staging: the frontend export was built and validated separately before integrati
 React 19 + Vite + JavaScript ES modules. React Router (`createBrowserRouter`), GSAP + ScrollTrigger, plain CSS with custom properties (`src/styles/tokens.css` is canonical per `DESIGN_SYSTEM.md`).
 
 - Routes per `FRONTEND_MAP.md`: public site (`/` … booking flow … `/account`) and `/admin/*` inside `AdminLayout`.
-- **The seam:** all network access is isolated in `src/services/*`. Today those services may return mock data (`MOCK_DATA.md`); in M3+ they become `request()` calls to `/api/v1`. No component, page or feature module talks HTTP directly.
+- **The seam:** all network access is isolated in `src/services/*`, calling `/api/v1`. No component, page or feature module talks HTTP directly.
 - Business logic (availability validity, pricing truth, reservation legality) is **never** decided in React.
 - Animation choreography lives in `src/animations/`, separate from business logic.
 
@@ -46,7 +46,7 @@ Node.js + Express + JavaScript ES modules. Owns everything that must be trustwor
 Constants and zod validation schemas used by **both** apps (reservation states, roles, currency, error codes, DTO shapes). Keeps the contract honest.
 
 ### `prisma/`
-Single database. Migrations committed. `seed.js` for development fixtures (the 28 rooms, three room types, sample rate plans).
+Single database. Migrations committed. `seed.js` seeds the 28-room catalogue, rate cards and local development fixtures.
 
 ## 4. The API boundary
 

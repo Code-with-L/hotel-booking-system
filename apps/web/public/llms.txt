@@ -1,1 +1,5 @@
-> THE STILLHOUSE is a 28-room boutique retreat above the Great Rift Valley at Naivasha, Kenya - a quieter kind of extraordinary. Three room types: the Garden Room (KSh 28,000/night), the Valley Suite (KSh 42,000) and the Signature Retreat (KSh 65,000). Bookings are held briefly and settled via M-Pesa.
+THE STILLHOUSE is a 28-room boutique hotel above the Great Rift Valley at Naivasha, Kenya — a quieter kind of extraordinary.
+
+Room types (sleeping capacity derived from beds): The Garden Room (1 king, sleeps 2, from KSh 28,000/night, 12 units), The Garden Twin (2 queens, sleeps 4, from KSh 34,000, 2 units), The Valley Suite (1 king, sleeps 2, from KSh 42,000, 7 units), The Valley Cottage (3 doubles, sleeps 6, from KSh 48,000, 2 units), The Signature Retreat (1 king, sleeps 2, from KSh 65,000, 5 units).
+
+Book directly at https://hotel-booking-system-jet-gamma.vercel.app/ — live availability, itemised KES rates (10% service charge, 2% tourism levy, 16% VAT), up to 14 nights. Guest enquiries: WhatsApp +254 708 097 490.

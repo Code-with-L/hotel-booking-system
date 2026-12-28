@@ -23,7 +23,7 @@ const layout = ({ title, preheader = '', bodyHtml, footerNote }) => `<!doctype h
 ${bodyHtml}
 </td></tr>
 <tr><td style="border-top:1px solid #D7D3C9;padding:18px 4px 0 4px;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#77786F;">
-${footerNote || 'The Stillhouse · reservations@stillhouse.example · +254 000 000 000'}
+${footerNote || CONTACT_FOOTER}
 </td></tr>
 </table>
 </td></tr></table>
@@ -36,6 +36,7 @@ const row = (label, value) => `<table role="presentation" width="100%" cellpaddi
 
 const fmtKes = (minor) => `KSh ${Math.round((Number(minor) || 0) / 100).toLocaleString('en-KE')}`;
 const fmtDateLong = (iso) => new Date(`${iso}T00:00:00.000Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const CONTACT_FOOTER = 'The Stillhouse · Naivasha, Kenya · +254 708 097 490';
 
 export const TEMPLATES = {
   bookingConfirmation: {
@@ -69,7 +70,7 @@ export const TEMPLATES = {
       `Status: ${v.statusLabel || 'Pending payment'}`,
       ``,
       `Please quote your reference at the front desk or in any correspondence.`,
-      `The Stillhouse · reservations@stillhouse.example · +254 000 000 000`,
+      CONTACT_FOOTER,
     ].join('\n'),
   },
 
@@ -98,7 +99,7 @@ export const TEMPLATES = {
       `Check-in: ${fmtDateLong(v.checkIn)}`,
       `Check-out: ${fmtDateLong(v.checkOut)}`,
       `Please quote your reference at the front desk.`,
-      `The Stillhouse · reservations@stillhouse.example · +254 000 000 000`,
+      CONTACT_FOOTER,
     ].join('\n'),
   },
 
@@ -121,7 +122,7 @@ export const TEMPLATES = {
       `No money has been taken.`,
       v.reason ? `Reason: ${v.reason}` : ``,
       `The room held for you has been released. Please book again or speak to the front desk.`,
-      `The Stillhouse · reservations@stillhouse.example · +254 000 000 000`,
+      CONTACT_FOOTER,
     ].join('\n'),
   },
 
@@ -151,7 +152,7 @@ export const TEMPLATES = {
       `Check-in: ${fmtDateLong(v.checkIn)}`,
       ``,
       `Please quote your reference at the front desk.`,
-      `The Stillhouse · reservations@stillhouse.example · +254 000 000 000`,
+      CONTACT_FOOTER,
     ].join('\n'),
   },
 
@@ -172,7 +173,7 @@ export const TEMPLATES = {
       `Your reservation ${v.reference} has been cancelled.`,
       Number(v.cancelFeeMinor) > 0 ? `A cancellation fee of ${fmtKes(v.cancelFeeMinor)} applies.` : `No cancellation fee applies.`,
       ``,
-      `The Stillhouse · reservations@stillhouse.example · +254 000 000 000`,
+      CONTACT_FOOTER,
     ].join('\n'),
   },
 
