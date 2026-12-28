@@ -1,21 +1,30 @@
 /**
- * App entry point. The prerendered shell (static routes) is real HTML with the
- * content already in place. React 19's createRoot render replaces it — inside a
- * flushSync so the swap happens before first paint (no blank flash).
+ * App entry point. The prerendered shell stays in #root until the client tree
+ * commits; a layout effect removes it before paint, so visitors never see a
+ * blank frame or a duplicated page.
  * (Hydrating React Router's lazy routes synchronously is impossible — the lazy
  * modules are async — so hydrateRoot would mismatch and duplicate the tree.)
  */
-import React from "react";
+import React, { useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { flushSync } from "react-dom";
 import "./styles/index.css";
 import App from "./app/App.jsx";
 
-const rootEl = document.getElementById("root");
-flushSync(() => {
-  createRoot(rootEl).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>,
-  );
-});
+function ClientApp() {
+  useLayoutEffect(() => {
+    document.getElementById("root")?.remove();
+  }, []);
+  return <App />;
+}
+
+const shell = document.getElementById("root");
+const container = document.createElement("div");
+container.id = "app";
+if (shell) shell.after(container);
+else document.body.appendChild(container);
+
+createRoot(container).render(
+  <React.StrictMode>
+    <ClientApp />
+  </React.StrictMode>,
+);
