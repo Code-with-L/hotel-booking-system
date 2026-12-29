@@ -26,6 +26,7 @@ export default function RoomAvailabilityPanel({ room }) {
   const results = data?.results ?? [];
 
   const result = results.find((r) => r.room.slug === room.slug);
+  const notYetListed = !checking && !error && Boolean(data) && !result;
   const flexible = result?.plans.find((p) => p.plan.id === "flexible") ?? result?.plans[0];
   const available = Boolean(result?.available && flexible);
   const alt = results.filter((r) => r.available).sort((a, b) => a.room.fromPrice - b.room.fromPrice)[0];
@@ -57,6 +58,7 @@ export default function RoomAvailabilityPanel({ room }) {
         {!checking && available && <span className="avail-chip avail-chip--ok">Available for these dates</span>}
         {!checking && result && !result.available && <span className="avail-chip avail-chip--no">Not available for this party</span>}
         {!checking && error && <span className="avail-chip avail-chip--no">Couldn&apos;t check — connection issue</span>}
+        {notYetListed && <span className="avail-chip avail-chip--pending">Booking by enquiry</span>}
       </p>
 
       {!checking && available && flexible && (
@@ -79,6 +81,20 @@ export default function RoomAvailabilityPanel({ room }) {
               ? <Link to={`/rooms/${alt.room.slug}`} className="panel-suggestion__link">{suggestion}</Link>
               : suggestion
           )}
+        </p>
+      )}
+
+      {notYetListed && (
+        <p className="result__reason" role="status">
+          Online dates for {room.name} are opening soon. To reserve,{" "}
+          <a
+            className="panel-suggestion__link"
+            href={`https://wa.me/254708097490?text=${encodeURIComponent(`Hi! I'd like to book ${room.name}.`)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            chat with us on WhatsApp
+          </a>.
         </p>
       )}
 

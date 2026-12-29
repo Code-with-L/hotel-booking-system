@@ -631,6 +631,8 @@
 .avail-chip--ok::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--olive); }
 .avail-chip--no { color: var(--error); border-color: var(--error); }
 .avail-chip--no::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--error); }
+.avail-chip--pending { color: var(--terracotta); border-color: var(--terracotta); }
+.avail-chip--pending::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); }
 
 .result__titlerow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; width: 100%; }
 .result__titlerow .h-lg { margin: 0; }
