@@ -41,7 +41,7 @@ async function main() {
       email: '',
       website: 'https://hotel-booking-system-jet-gamma.vercel.app/',
       coordinates: { lat: -0.7174, lng: 36.4319 },
-      policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome. Up to two children per room; please check the bed configuration of each room type.' },
+      policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome. One child per room; please check the bed configuration of each room type.' },
     },
     update: {},
   });
@@ -119,7 +119,7 @@ async function main() {
   const settings = {
     hotel: { name: 'The Stillhouse', legalName: 'The Stillhouse', location: 'Naivasha, Kenya', rooms: 28, timezone: 'Africa/Nairobi' },
     contact: { email: '', phone: '+254 708 097 490', website: 'https://hotel-booking-system-jet-gamma.vercel.app/' },
-    policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome. Up to two children per room; please check the bed configuration of each room type.' },
+    policies: { checkIn: '14:00', checkOut: '11:00', cancellation: 'Flexible rate: free cancellation up to 7 days before arrival.', children: 'Children are welcome. One child per room; please check the bed configuration of each room type.' },
     booking: { minNights: 1, maxNights: 14, maxRoomsPerBooking: 4, advancePurchaseDays: 21, acceptEnquiriesOnly: false },
   };
   await prisma.setting.upsert({ where: { key: 'admin.settings' }, create: { key: 'admin.settings', value: settings }, update: { value: settings } });

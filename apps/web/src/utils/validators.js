@@ -1,3 +1,5 @@
+import { MAX_CHILDREN_PER_ROOM } from "@/data/site.js";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const isEmail = (v) => EMAIL_RE.test((v || "").trim());
@@ -38,6 +40,6 @@ export function validateSearch({ checkIn, checkOut, adults, children, rooms }) {
   if (adults < 1) e.adults = "At least one adult.";
   if (rooms < 1) e.rooms = "At least one room.";
   if (children < 0) e.children = "Invalid.";
-  if (rooms >= 1 && children > rooms * 2) e.children = "Up to two children per room, please.";
+  if (rooms >= 1 && children > rooms * MAX_CHILDREN_PER_ROOM) e.children = "Up to one child per room, please.";
   return e;
 }
