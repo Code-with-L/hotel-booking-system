@@ -94,9 +94,12 @@ availabilityRouter.get('/availability', availabilityLimiter, validate(availabili
       const available = capacityOk && freeUnits >= rooms;
       let reason = '';
       if (!capacityOk) {
-        reason = adults > type.maxAdults * rooms
-          ? `${rooms} ${rooms === 1 ? 'room sleeps' : 'rooms sleep'} up to ${type.maxAdults * rooms} adults.`
-          : 'This party is too large for the selected number of rooms.';
+        if (adults > type.maxAdults * rooms) {
+          reason = `${rooms} ${rooms === 1 ? 'room sleeps' : 'rooms sleep'} up to ${type.maxAdults * rooms} adults.`;
+        } else {
+          const childCap = type.maxChildren * rooms;
+          reason = `${rooms} ${rooms === 1 ? 'room accommodates' : 'rooms accommodate'} up to ${childCap} ${childCap === 1 ? 'child' : 'children'}.`;
+        }
       } else if (freeUnits < rooms) {
         reason = 'Not enough rooms of this type free for these dates.';
       }
